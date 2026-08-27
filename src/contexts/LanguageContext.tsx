@@ -140,8 +140,98 @@ export const translations: Translations = {
 
   // Sisanya key lama kamu (jangan hapus ini, tambahkan di bawah kalau perlu)
   aboutTitle: { ID: "Tentang Himawari", EN: "About Himawari", JP: "Himawariについて" },
-  // ... paste semua key lama kamu dari file asli di sini sampai akhir
+
+  // Members Section
+  "meet our members": { ID: "Kenali Anggota Kami", EN: "Meet Our Members", JP: "メンバー紹介" },
+
+  // Footer
+  quickLinks: { ID: "Tautan Cepat", EN: "Quick Links", JP: "クイックリンク" },
+  followUs: { ID: "Ikuti Kami", EN: "Follow Us", JP: "フォローする" },
+
+  // Merch - Section Titles
+  individual: { ID: "Item Individual", EN: "Individual Items", JP: "個別アイテム" },
+  bundle: { ID: "Paket Bundling", EN: "Bundle Package", JP: "バンドルパッケージ" },
+
+  // Merch - Product Names
+  jersey: { ID: "Jersey", EN: "Jersey", JP: "ジャージ" },
+  photocard: { ID: "Photocard", EN: "Photocard", JP: "フォトカード" },
+  poster: { ID: "Poster", EN: "Poster", JP: "ポスター" },
+  keychain: { ID: "Gantungan Kunci", EN: "Keychain", JP: "キーホルダー" },
+  "standee Small": { ID: "Standee Kecil", EN: "Standee Small", JP: "スタンディ（小）" },
+  "standee Big": { ID: "Standee Besar", EN: "Standee Big", JP: "スタンディ（大）" },
+  "standee Twin": { ID: "Standee Kembar", EN: "Standee Twin", JP: "スタンディ（ツイン）" },
+  "sticker Member": { ID: "Stiker Member", EN: "Member Sticker", JP: "メンバーステッカー" },
+  "sticker Logo": { ID: "Stiker Logo", EN: "Logo Sticker", JP: "ロゴステッカー" },
+  "sticker Pack": { ID: "Paket Stiker", EN: "Sticker Pack", JP: "ステッカーパック" },
+  "calendar Desk": { ID: "Kalender Meja", EN: "Desk Calendar", JP: "卓上カレンダー" },
+  "calendar Roll": { ID: "Kalender Gulung", EN: "Roll Calendar", JP: "ロールカレンダー" },
+
+  // Merch - Bundle Names & Descriptions
+  bundleA: { ID: "Paket Bundle A", EN: "Bundle Package A", JP: "バンドルAパッケージ" },
+  bundleADesc: {
+    ID: "Paket hemat berisi photocard dan poster favorit kamu.",
+    EN: "A savings package containing your favorite photocard and poster.",
+    JP: "お気に入りのフォトカードとポスターが入ったお得なパッケージです。"
+  },
+  bundleB: { ID: "Paket Bundle B", EN: "Bundle Package B", JP: "バンドルBパッケージ" },
+  bundleBDesc: {
+    ID: "Paket lengkap berisi jersey custom, photocard, dan poster.",
+    EN: "A complete package containing a custom jersey, photocard, and poster.",
+    JP: "カスタムジャージ、フォトカード、ポスターが揃った完全パッケージです。"
+  },
+  bundleC: { ID: "Paket Bundle C", EN: "Bundle Package C", JP: "バンドルCパッケージ" },
+  bundleCDesc: {
+    ID: "Paket spesial untuk fans sejati dengan koleksi merchandise eksklusif.",
+    EN: "A special package for true fans with an exclusive merchandise collection.",
+    JP: "本物のファンのための限定グッズコレクション付き特別パッケージです。"
+  },
+  bundleD: { ID: "Paket Bundle D", EN: "Bundle Package D", JP: "バンドルDパッケージ" },
+  bundleDDesc: {
+    ID: "Paket premium dengan semua item favorit dalam satu paket lengkap.",
+    EN: "A premium package with all your favorite items in one complete bundle.",
+    JP: "お気に入りのアイテムがすべて揃ったプレミアムパッケージです。"
+  },
+
+  // ProductCard
+  added: { ID: "Ditambahkan!", EN: "Added!", JP: "追加されました！" },
+  size: { ID: "Ukuran", EN: "Size", JP: "サイズ" },
+  customNumber: { ID: "Nomor Custom", EN: "Custom Number", JP: "カスタム番号" },
+  version: { ID: "Versi", EN: "Version", JP: "バージョン" },
+  member: { ID: "Member", EN: "Member", JP: "メンバー" },
+  quantity: { ID: "Jumlah", EN: "Quantity", JP: "数量" },
+  total: { ID: "Total", EN: "Total", JP: "合計" },
+  addToCart: { ID: "Tambah ke Keranjang", EN: "Add to Cart", JP: "カートに追加" },
+  jerseyVersion: { ID: "Jersey", EN: "Jersey", JP: "ジャージ" },
+  uniformVersion: { ID: "Seifuku", EN: "Seifuku", JP: "制服" },
+  dressVersion: { ID: "Dress", EN: "Dress", JP: "ドレス" },
+
+  // Cart & Checkout
+  cart: { ID: "Keranjang", EN: "Cart", JP: "カート" },
+  emptyCartFull: { ID: "Keranjang kamu masih kosong", EN: "Your cart is empty", JP: "カートは空です" },
+  subtotal: { ID: "Subtotal", EN: "Subtotal", JP: "小計" },
+  shippingData: { ID: "Data Pengiriman", EN: "Shipping Data", JP: "配送情報" },
+  name: { ID: "Nama", EN: "Name", JP: "名前" },
+  namePlaceholder: { ID: "Masukkan nama lengkap", EN: "Enter your full name", JP: "フルネームを入力してください" },
+  whatsappNumber: { ID: "Nomor WhatsApp", EN: "WhatsApp Number", JP: "WhatsApp番号" },
+  address: { ID: "Alamat", EN: "Address", JP: "住所" },
+  checkout: { ID: "Checkout", EN: "Checkout", JP: "チェックアウト" },
+  orderSuccess: { ID: "Pesanan Berhasil!", EN: "Order Successful!", JP: "注文完了！" },
+  orderMessage: {
+    ID: "Terima kasih! Pesananmu sudah dikirim ke Admin lewat WhatsApp. Silakan tunggu konfirmasi selanjutnya.",
+    EN: "Thank you! Your order has been sent to the Admin via WhatsApp. Please wait for further confirmation.",
+    JP: "ありがとうございます！ご注文はWhatsApp経由で管理者に送信されました。今後の確認をお待ちください。"
+  },
+  close: { ID: "Tutup", EN: "Close", JP: "閉じる" },
+  disclaimer: { ID: "Perhatian", EN: "Disclaimer", JP: "ご注意" },
+  "check your order details before proceeding to WhatsApp": {
+    ID: "Periksa kembali detail pesananmu sebelum lanjut ke WhatsApp.",
+    EN: "Check your order details before proceeding to WhatsApp.",
+    JP: "WhatsAppに進む前に注文内容をご確認ください。"
+  },
+  cancel: { ID: "Batal", EN: "Cancel", JP: "キャンセル" },
+  "continue To WA": { ID: "Lanjut ke WhatsApp", EN: "Continue To WA", JP: "WhatsAppに進む" },
 };
+
 
 interface LanguageContextType {
   language: Language;

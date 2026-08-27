@@ -162,9 +162,14 @@ const ProductCard = ({
       selectedVersion
     });
     
+    // ID konsisten berdasarkan kombinasi produk + varian (TANPA timestamp)
+    // supaya item dengan varian sama bisa digabung quantity-nya di keranjang
+    const cartItemId = itemDetails ? `${id}-${itemDetails}` : id;
+
     addItem({
-      id: `${id}-${itemDetails}-${Date.now()}`,
+      id: cartItemId,
       name,
+
       price: totalPrice,
       quantity,
       size: hasSize ? selectedSize : undefined,
