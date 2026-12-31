@@ -145,6 +145,14 @@ export const translations: Translations = {
 
   // Members Section
   "meet our members": { ID: "Kenali Anggota Kami", EN: "Meet Our Members", JP: "メンバー紹介" },
+  openRecruitment: { ID: "Rekrutmen Terbuka", EN: "Open Recruitment", JP: "メンバー募集中" },
+  recruitmentTitle: { ID: "AUDISI BUNGA MATAHARI", EN: "BLOOM WITH HIMAWARI!", JP: "ひまわりオーディション" },
+  recruitmentDescription: {
+    ID: "Selamat datang di audisi member baru Himawari! Kamu nggak harus sempurna untuk mulai, kok. Yuk, mekar bareng kami! ♡",
+    EN: "Welcome to Himawari's new member audition! You don't have to be perfect to start. Let's bloom together! ♡",
+    JP: "Himawariの新メンバーオーディションへようこそ！完璧じゃなくても大丈夫。一緒に咲いてみよう！♡",
+  },
+  applyNow: { ID: "Daftar Sekarang", EN: "Apply Now", JP: "応募する" },
 
   // Footer
   quickLinks: { ID: "Tautan Cepat", EN: "Quick Links", JP: "クイックリンク" },

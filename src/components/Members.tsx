@@ -51,6 +51,42 @@ const Members = () => {
             />
           ))}
         </div>
+
+        <aside
+          aria-labelledby="recruitment-title"
+          className="mt-16 md:mt-24 relative bg-primary border-[4px] md:border-[6px] border-foreground p-6 md:p-10 lg:p-12 shadow-brutal-lg rotate-[-1deg]"
+        >
+          <div className="absolute -top-5 -left-3 md:-left-5 w-12 h-12 md:w-16 md:h-16 bg-secondary border-[4px] border-foreground -rotate-12" aria-hidden="true" />
+          <div className="absolute -bottom-4 -right-3 md:-right-5 w-14 h-14 md:w-20 md:h-20 bg-accent border-[4px] border-foreground rotate-12" aria-hidden="true" />
+
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 md:gap-8">
+            <div className="max-w-3xl">
+              <div className="inline-block mb-4 bg-foreground text-background px-4 py-2 border-[3px] border-foreground rotate-2">
+                <p className="text-sm md:text-base font-black uppercase tracking-widest">
+                  {t("openRecruitment")}
+                </p>
+              </div>
+              <h3
+                id="recruitment-title"
+                className="text-3xl md:text-5xl font-black uppercase mb-3 md:mb-4"
+              >
+                {t("recruitmentTitle")}
+              </h3>
+              <p className="text-base md:text-xl font-bold leading-relaxed">
+                {t("recruitmentDescription")}
+              </p>
+            </div>
+
+            <a
+              href="https://forms.gle/ctG6yvYR94dcLYDW8"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-brutal-secondary shrink-0 text-base md:text-lg px-8 py-4 text-center rotate-2"
+            >
+              {t("applyNow")} →
+            </a>
+          </div>
+        </aside>
       </div>
     </section>
   );
