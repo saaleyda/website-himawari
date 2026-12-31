@@ -10,7 +10,7 @@ describe("Members recruitment banner", () => {
       </LanguageProvider>,
     );
 
-    expect(screen.getByRole("heading", { name: "Join Our Garden!" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "BLOOM WITH HIMAWARI!" })).toBeInTheDocument();
 
     const applyLink = screen.getByRole("link", { name: "Apply Now →" });
     expect(applyLink).toHaveAttribute(

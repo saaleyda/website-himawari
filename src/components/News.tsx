@@ -7,29 +7,31 @@ interface NewsItem {
   category: string;
   titleKey: string;
   contentKey: string;
+  videoUrl?: string;
 }
 
 const newsItems: NewsItem[] = [
   {
     id: "1",
-    date: "02 Desember 2023",
+    date: "31 Desember 2026",
     category: "COLLAB",
-    titleKey: "newsAitakataTitle",
-    contentKey: "newsAitakataContent",
+    titleKey: "newsAyoSenyumlahTitle",
+    contentKey: "newsAyoSenyumlahContent",
+    videoUrl: "https://youtu.be/eBjLwsSOzDU?si=Umvxq8sz7HoBfmCk",
   },
   {
     id: "2",
-    date: "22 September 2024",
-    category: "ANNIVERSARY",
-    titleKey: "news1stAnniversaryTitle",
-    contentKey: "news1stAnniversaryContent",
+    date: "19 Februari 2026",
+    category: "UPDATE",
+    titleKey: "newsLatestUpdateTitle",
+    contentKey: "newsLatestUpdateContent",
   },
   {
     id: "3",
-    date: "30 Juli 2025",
+    date: "03 Februari 2026",
     category: "MUSIC",
-    titleKey: "newsDebutSingleTitle",
-    contentKey: "newsDebutSingleContent",
+    titleKey: "newsPandanganPertamaTitle",
+    contentKey: "newsPandanganPertamaContent",
   },
   {
     id: "4",
@@ -40,17 +42,24 @@ const newsItems: NewsItem[] = [
   },
   {
     id: "5",
-    date: "03 Februari 2026",
+    date: "30 Juli 2025",
     category: "MUSIC",
-    titleKey: "newsPandanganPertamaTitle",
-    contentKey: "newsPandanganPertamaContent",
+    titleKey: "newsDebutSingleTitle",
+    contentKey: "newsDebutSingleContent",
   },
   {
     id: "6",
-    date: "19 Februari 2026",
-    category: "UPDATE",
-    titleKey: "newsLatestUpdateTitle",
-    contentKey: "newsLatestUpdateContent",
+    date: "22 September 2024",
+    category: "ANNIVERSARY",
+    titleKey: "news1stAnniversaryTitle",
+    contentKey: "news1stAnniversaryContent",
+  },
+  {
+    id: "7",
+    date: "02 Desember 2023",
+    category: "COLLAB",
+    titleKey: "newsAitakataTitle",
+    contentKey: "newsAitakataContent",
   },
 ];
 
@@ -68,6 +77,8 @@ const categoryColors: Record<string, string> = {
 const News = () => {
   const { t } = useLanguage();
   const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({});
+  const [showOlderNews, setShowOlderNews] = useState(false);
+  const visibleNews = showOlderNews ? newsItems : newsItems.slice(0, 3);
 
   return (
     <section id="news" className="py-20 relative overflow-hidden">
@@ -85,9 +96,9 @@ const News = () => {
           </div>
         </div>
 
-        {/* News Grid - 6 cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start gap-4 md:gap-6 max-w-6xl mx-auto">
-          {newsItems.map((item, index) => (
+        {/* News Grid */}
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start gap-4 md:gap-6 max-w-6xl mx-auto">
+          {visibleNews.map((item) => (
             <div
               key={item.id}
               className="group border-4 border-foreground bg-card shadow-brutal hover:shadow-brutal-lg hover:-translate-y-2 transition-all duration-300 flex flex-col"
@@ -103,7 +114,7 @@ const News = () => {
                   {item.category}
                 </span>
               </div>
-              
+
               {/* Content */}
               <div className="p-4 md:p-5">
                 <h3 className="font-black text-lg leading-tight mb-3">
@@ -115,24 +126,49 @@ const News = () => {
                 >
                   {t(item.contentKey)}
                 </p>
-                <button
-                  type="button"
-                  aria-expanded={Boolean(expandedItems[item.id])}
-                  aria-controls={`news-content-${item.id}`}
-                  onClick={() =>
-                    setExpandedItems((previous) => ({
-                      ...previous,
-                      [item.id]: !previous[item.id],
-                    }))
-                  }
-                  className="mt-4 min-h-[44px] font-black uppercase underline underline-offset-4 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-                >
-                  {expandedItems[item.id] ? t("readLess") : t("readMore")}
-                </button>
+                <div className="mt-4 flex flex-col items-start gap-2">
+                  {expandedItems[item.id] && item.videoUrl && (
+                    <a
+                      href={item.videoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center justify-center border-[4px] border-foreground bg-secondary px-5 py-3 text-sm font-black uppercase tracking-wider text-secondary-foreground shadow-brutal hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
+                    >
+                      {t("watchOnYoutube")} →
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    aria-expanded={Boolean(expandedItems[item.id])}
+                    aria-controls={`news-content-${item.id}`}
+                    onClick={() =>
+                      setExpandedItems((previous) => ({
+                        ...previous,
+                        [item.id]: !previous[item.id],
+                      }))
+                    }
+                    className="min-h-[44px] font-black uppercase underline underline-offset-4 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    {expandedItems[item.id] ? t("readLess") : t("readMore")}
+                  </button>
+                </div>
               </div>
             </div>
           ))}
         </div>
+
+        {newsItems.length > 3 && (
+          <div className="relative z-10 mt-10 flex justify-center">
+            <button
+              type="button"
+              aria-expanded={showOlderNews}
+              onClick={() => setShowOlderNews((current) => !current)}
+              className="btn-brutal-primary min-h-[48px] px-6 py-3 md:px-8 md:py-4"
+            >
+              {showOlderNews ? t("showLessNews") : t("showMoreNews")}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

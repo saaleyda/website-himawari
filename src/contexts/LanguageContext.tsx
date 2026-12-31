@@ -68,6 +68,21 @@ export const translations: Translations = {
   newsTitle: { ID: "BERITA TERBARU", EN: "LATEST NEWS", JP: "最新ニュース" },
   readMore: { ID: "Baca Selengkapnya", EN: "Read More", JP: "続きを読む" },
   readLess: { ID: "Tutup", EN: "Show Less", JP: "閉じる" },
+  watchOnYoutube: { ID: "Tonton di YouTube", EN: "Watch on YouTube", JP: "YouTubeで見る" },
+  showMoreNews: { ID: "Lihat Berita Lainnya", EN: "View More News", JP: "その他のニュースを見る" },
+  showLessNews: { ID: "Tampilkan Lebih Sedikit", EN: "Show Less News", JP: "ニュースを少なく表示" },
+
+  // Berita kolaborasi – Ayo Senyumlah
+  newsAyoSenyumlahTitle: {
+    ID: "SPECIAL COLLABORATION – COVER “AYO SENYUMLAH” BERSAMA CHIKA IDOL MALANG",
+    EN: "SPECIAL COLLABORATION – “AYO SENYUMLAH” COVER WITH CHIKA IDOL MALANG",
+    JP: "スペシャルコラボ – Chika Idol Malangと「Ayo Senyumlah」カバー",
+  },
+  newsAyoSenyumlahContent: {
+    ID: "Berbagi panggung dan energi positif lewat project kolaborasi spesial! Kali ini, Himawari bergandengan tangan dengan teman-teman Chika Idol Malang—mulai dari Alaricia Girls, Xeryne, Akiramenna, hingga para Individual Participants—untuk membawakan cover lagu “Ayo Senyumlah” milik JKT48. Semoga senyum dan semangat kami bisa ikut mencerahkan hari kalian. Yuk, tonton penampilan lengkapnya di YouTube sekarang!",
+    EN: "Sharing the stage and spreading positive energy through a special collaboration project! Himawari teamed up with our friends from Chika Idol Malang—Alaricia Girls, Xeryne, Akiramenna, and Individual Participants—to perform a cover of JKT48’s “Ayo Senyumlah”. We hope our smiles and energy brighten your day. Watch the full video on YouTube now!",
+    JP: "スペシャルコラボ企画として、ステージとポジティブなエネルギーを分かち合いました！今回はHimawariがChika Idol Malangの仲間たち（Alaricia Girls、Xeryne、Akiramenna、そしてIndividual Participants）と一緒に、JKT48「Ayo Senyumlah」をカバーしています。私たちの笑顔と元気が、みなさんの一日を明るくできますように。ぜひYouTubeでフル動画をご覧ください！",
+  },
 
   // Berita 1 - Aitakata
   newsAitakataTitle: {
@@ -145,10 +160,10 @@ export const translations: Translations = {
 
   // Members Section
   "meet our members": { ID: "Kenali Anggota Kami", EN: "Meet Our Members", JP: "メンバー紹介" },
-  openRecruitment: { ID: "Rekrutmen Terbuka", EN: "Open Recruitment", JP: "メンバー募集中" },
+  openRecruitment: { ID: "Rekrutmen ", EN: "Open Recruitment", JP: "メンバー募集中" },
   recruitmentTitle: { ID: "AUDISI BUNGA MATAHARI", EN: "BLOOM WITH HIMAWARI!", JP: "ひまわりオーディション" },
   recruitmentDescription: {
-    ID: "Selamat datang di audisi member baru Himawari! Kamu nggak harus sempurna untuk mulai, kok. Yuk, mekar bareng kami! ♡",
+    ID: "Selamat datang di audisi member baru Himawari! Kamu nggak harus sempurna untuk mulai, kok. Yuk, tumbuh bersama kami! ♡",
     EN: "Welcome to Himawari's new member audition! You don't have to be perfect to start. Let's bloom together! ♡",
     JP: "Himawariの新メンバーオーディションへようこそ！完璧じゃなくても大丈夫。一緒に咲いてみよう！♡",
   },
