@@ -28,6 +28,7 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 const CART_STORAGE_KEY = "himawari-cart";
+const GRADUATED_MEMBERS = new Set(["AZZA", "OCI", "EBY", "PATTY"]);
 
 const getStoredItems = (): CartItem[] => {
   try {
@@ -35,7 +36,19 @@ const getStoredItems = (): CartItem[] => {
     if (!storedItems) return [];
 
     const parsedItems = JSON.parse(storedItems);
-    return Array.isArray(parsedItems) ? parsedItems : [];
+    if (!Array.isArray(parsedItems)) return [];
+
+    return parsedItems.filter(
+      (item): item is CartItem =>
+        typeof item === "object" &&
+        item !== null &&
+        typeof item.id === "string" &&
+        typeof item.name === "string" &&
+        typeof item.price === "number" &&
+        typeof item.quantity === "number" &&
+        typeof item.image === "string" &&
+        !GRADUATED_MEMBERS.has(String(item.member ?? "").toUpperCase())
+    );
   } catch {
     return [];
   }

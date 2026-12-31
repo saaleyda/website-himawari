@@ -2,26 +2,18 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import MemberCard from "./MemberCard";
 
 import nynaImg from "@/assets/members/NYNA.jpg";
-import azzaImg from "@/assets/members/AZZA.jpg";
-import ebyImg from "@/assets/members/EBY.jpg";
 import elmaImg from "@/assets/members/ELMA.jpg";
 import joannaImg from "@/assets/members/JOANNA.jpg";
 import nadaImg from "@/assets/members/NADA.jpg";
 import nindaImg from "@/assets/members/NINDA.jpg";
-import ociImg from "@/assets/members/OCI.jpg";
-import pattyImg from "@/assets/members/PATTY.jpg";
 import risaImg from "@/assets/members/RISA.jpg";
 
 const members = [
   { name: "NYNA", birthday: "3 April", image: nynaImg },
-  { name: "AZZA", birthday: "13 Juni", image: azzaImg },
-  { name: "EBY", birthday: "13 Maret", image: ebyImg },
   { name: "ELMA", birthday: "4 Januari", image: elmaImg },
   { name: "JOANNA", birthday: "24 Juli", image: joannaImg },
   { name: "NADA", birthday: "5 Januari", image: nadaImg },
   { name: "NINDA", birthday: "26 Oktober", image: nindaImg },
-  { name: "OCI", birthday: "27 November", image: ociImg },
-  { name: "PATTY", birthday: "29 November", image: pattyImg },
   { name: "RISA", birthday: "9 Februari", image: risaImg },
 ];
 
@@ -48,7 +40,7 @@ const Members = () => {
         </div>
 
         {/* Members Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-6 md:gap-8">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 md:gap-8">
           {members.map((member, index) => (
             <MemberCard
               key={index}

@@ -28,59 +28,43 @@ const sizePrices: { [key: string]: number } = {
 };
 
 const members = [
-  "NYNA", "AZZA", "EBY", "ELMA", "JOANNA",
-  "NADA", "NINDA", "OCI", "PATTY", "RISA"
+  "NYNA", "ELMA", "JOANNA",
+  "NADA", "NINDA", "RISA"
 ];
 
 const stickerImages: { [key: string]: string } = {
   NYNA: "/merch/stickers/NYNA.png",
-  AZZA: "/merch/stickers/AZZA.png",
-  EBY: "/merch/stickers/EBY.png",
   ELMA: "/merch/stickers/ELMA.png",
   JOANNA: "/merch/stickers/JOANNA.png",
   NADA: "/merch/stickers/NADA.png",
   NINDA: "/merch/stickers/NINDA.png",
-  OCI: "/merch/stickers/OCI.png",
-  PATTY: "/merch/stickers/PATTY.png",
   RISA: "/merch/stickers/RISA.png",
 };
 
 const keychainImages: { [key: string]: string } = {
   NYNA: "/merch/keychains/NYNA.png",
-  AZZA: "/merch/keychains/AZZA.png",
-  EBY: "/merch/keychains/EBY.png",
   ELMA: "/merch/keychains/ELMA.png",
   JOANNA: "/merch/keychains/JOANNA.png",
   NADA: "/merch/keychains/NADA.png",
   NINDA: "/merch/keychains/NINDA.png",
-  OCI: "/merch/keychains/OCI.png",
-  PATTY: "/merch/keychains/PATTY.png",
   RISA: "/merch/keychains/RISA.png",
 };
 
 const standeeSmallImages: { [key: string]: string } = {
   NYNA: "/merch/standees/NYNA-small.png",
-  AZZA: "/merch/standees/AZZA-small.png",
-  EBY: "/merch/standees/EBY-small.png",
   ELMA: "/merch/standees/ELMA-small.png",
   JOANNA: "/merch/standees/JOANNA-small.png",
   NADA: "/merch/standees/NADA-small.png",
   NINDA: "/merch/standees/NINDA-small.png",
-  OCI: "/merch/standees/OCI-small.png",
-  PATTY: "/merch/standees/PATTY-small.png",
   RISA: "/merch/standees/RISA-small.png",
 };
 
 const standeeBigImages: { [key: string]: string } = {
   NYNA: "/merch/standees/NYNA-big.png",
-  AZZA: "/merch/standees/AZZA-big.png",
-  EBY: "/merch/standees/EBY-big.jpg",
   ELMA: "/merch/standees/ELMA-big.png",
   JOANNA: "/merch/standees/JOANNA-big.png",
   NADA: "/merch/standees/NADA-big.png",
   NINDA: "/merch/standees/NINDA-big.png",
-  OCI: "/merch/standees/OCI-big.png",
-  PATTY: "/merch/standees/PATTY-big.png",
   RISA: "/merch/standees/RISA-big.png",
 };
 
@@ -108,7 +92,6 @@ const ProductCard = ({
   const [selectedStickerType, setSelectedStickerType] = useState("member");
   const [quantity, setQuantity] = useState(1);
   const [showAdded, setShowAdded] = useState(false);
-  const [keychainMemberChanged, setKeychainMemberChanged] = useState(false);
 
   const totalPrice = useMemo(() => {
     let price = basePrice;
@@ -384,7 +367,7 @@ const ProductCard = ({
             </label>
             <select
               value={selectedMember}
-              onChange={(e) => { setSelectedMember(e.target.value); if (id === "keychain") setKeychainMemberChanged(true); }}
+              onChange={(e) => setSelectedMember(e.target.value)}
               className="select-brutal"
             >
               {members.map((member, idx) => (

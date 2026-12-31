@@ -88,4 +88,48 @@ describe("local persistence", () => {
 
     expect(screen.getByText("JP")).toBeInTheDocument();
   });
+
+  it("ignores legacy cart items for graduated members", () => {
+    window.localStorage.setItem(
+      "himawari-cart",
+      JSON.stringify([
+        {
+          id: "keychain-AZZA",
+          name: "Keychain",
+          price: 15000,
+          quantity: 1,
+          member: "AZZA",
+          image: "/merch/keychains/AZZA.png",
+        },
+        {
+          id: "keychain-NYNA",
+          name: "Keychain",
+          price: 15000,
+          quantity: 1,
+          member: "NYNA",
+          image: "/merch/keychains/NYNA.png",
+        },
+      ]),
+    );
+
+    const StoredCart = () => {
+      const { items } = useCart();
+      return (
+        <div>
+          {items.map((item) => (
+            <span key={item.id}>{item.member}</span>
+          ))}
+        </div>
+      );
+    };
+
+    render(
+      <CartProvider>
+        <StoredCart />
+      </CartProvider>,
+    );
+
+    expect(screen.getByText("NYNA")).toBeInTheDocument();
+    expect(screen.queryByText("AZZA")).not.toBeInTheDocument();
+  });
 });
