@@ -41,7 +41,7 @@ const Footer = () => {
             </p>
             <div className="inline-block border-4 border-background/40 px-4 py-2 rotate-2">
               <span className="text-sm font-black uppercase tracking-widest text-background/60">
-                MELTED CUPCAKE
+                ALE.BENERAN
               </span>
             </div>
           </div>
