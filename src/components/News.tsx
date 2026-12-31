@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 interface NewsItem {
@@ -66,6 +67,7 @@ const categoryColors: Record<string, string> = {
 
 const News = () => {
   const { t } = useLanguage();
+  const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({});
 
   return (
     <section id="news" className="py-20 relative overflow-hidden">
@@ -84,7 +86,7 @@ const News = () => {
         </div>
 
         {/* News Grid - 6 cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start gap-4 md:gap-6 max-w-6xl mx-auto">
           {newsItems.map((item, index) => (
             <div
               key={item.id}
@@ -103,13 +105,30 @@ const News = () => {
               </div>
               
               {/* Content */}
-              <div className="p-4 md:p-5 flex flex-col flex-grow">
+              <div className="p-4 md:p-5">
                 <h3 className="font-black text-lg leading-tight mb-3">
                   {t(item.titleKey)}
                 </h3>
-                <p className="text-sm leading-relaxed text-muted-foreground flex-grow">
+                <p
+                  id={`news-content-${item.id}`}
+                  className={`text-sm leading-relaxed text-muted-foreground whitespace-pre-line ${expandedItems[item.id] ? "" : "line-clamp-3"}`}
+                >
                   {t(item.contentKey)}
                 </p>
+                <button
+                  type="button"
+                  aria-expanded={Boolean(expandedItems[item.id])}
+                  aria-controls={`news-content-${item.id}`}
+                  onClick={() =>
+                    setExpandedItems((previous) => ({
+                      ...previous,
+                      [item.id]: !previous[item.id],
+                    }))
+                  }
+                  className="mt-4 min-h-[44px] font-black uppercase underline underline-offset-4 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  {expandedItems[item.id] ? t("readLess") : t("readMore")}
+                </button>
               </div>
             </div>
           ))}

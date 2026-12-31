@@ -66,6 +66,8 @@ export const translations: Translations = {
 
   // News Section
   newsTitle: { ID: "BERITA TERBARU", EN: "LATEST NEWS", JP: "最新ニュース" },
+  readMore: { ID: "Baca Selengkapnya", EN: "Read More", JP: "続きを読む" },
+  readLess: { ID: "Tutup", EN: "Show Less", JP: "閉じる" },
 
   // Berita 1 - Aitakata
   newsAitakataTitle: {
