@@ -50,13 +50,6 @@ const Hero = () => {
             </h1>
           </div>
 
-          {/* Stamp badge */}
-          <div className="flex justify-center mb-6">
-            <div className="stamp-brutal px-6 py-3 text-sm md:text-base bg-background">
-              ★ OFFICIAL WEBSITE ★
-            </div>
-          </div>
-
           {/* Main Title */}
           <div className="text-center mb-6">
             <h2 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black leading-[0.8] tracking-tighter">
@@ -78,11 +71,6 @@ const Hero = () => {
               </p>
             </div>
           </div>
-
-          {/* Description */}
-          <p className="text-base md:text-xl text-center font-bold mb-8 max-w-2xl mx-auto bg-background/80 px-5 py-3 border-[3px] border-foreground shadow-brutal -rotate-1">
-            {t("heroDescription")}
-          </p>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center">
