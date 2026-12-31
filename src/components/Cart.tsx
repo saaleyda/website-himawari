@@ -10,6 +10,7 @@ const Cart = () => {
   const { items, removeItem, updateQuantity, totalPrice, isOpen, setIsOpen, clearCart } = useCart();
   const [showModal, setShowModal] = useState(false);
   const [showDisclaimer, setShowDisclaimer] = useState(false);
+  const [sheetStatus, setSheetStatus] = useState("");
 
   // Shipping form state
   const [customerName, setCustomerName] = useState("");
@@ -102,8 +103,9 @@ const Cart = () => {
       `Terima kasih Admin! Segera konfirmasi ya. 🌻`;
   };
 
-  const handleConfirmCheckout = async () => {
+  const handleConfirmCheckout = () => {
     setShowDisclaimer(false);
+    setSheetStatus(t("sheetStatusSending"));
 
     // Data untuk Google Sheet
     const orderData = {
@@ -118,7 +120,7 @@ const Cart = () => {
     // 🔥 URL APPS SCRIPT KAMU (SUDAH DIISI)
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxtQkjoF6-_d24aRC4tik-2zVt1K5ZnvWCDCfUpUoJr0RuBQJAfiHoU11HEjfCwd1afrA/exec";
     
-    // Kirim ke Google Sheet
+    // The no-cors response is opaque, so delivery cannot be confirmed here.
     fetch(APPS_SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
@@ -126,7 +128,12 @@ const Cart = () => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify(orderData),
-    }).catch(err => console.error("Error kirim ke sheet:", err));
+    })
+      .then(() => setSheetStatus(t("sheetStatusUnverified")))
+      .catch((err) => {
+        console.error("Error kirim ke sheet:", err);
+        setSheetStatus(t("sheetStatusFailed"));
+      });
 
     // 🔥 NOMOR WA ADMIN (SUDAH DIISI)
     const ADMIN_WA_NUMBER = "6281232553891";
@@ -135,15 +142,8 @@ const Cart = () => {
     const waMessage = formatWhatsAppMessage();
     const waUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(waMessage)}`;
     
-    // Method: pakai setTimeout agar tidak kena popup blocker
-    setTimeout(() => {
-      window.open(waUrl, '_blank');
-    }, 100);
-    
-    // Fallback: kasih alert kalau tidak terbuka
-    setTimeout(() => {
-      alert("✅ Pesanan berhasil dikirim ke Admin!\n\nData sudah masuk ke Google Sheet.\n\nJika WhatsApp tidak terbuka otomatis, silakan chat manual ke nomor admin.");
-    }, 500);
+    // Open synchronously inside the confirmed click handler to avoid popup blocking.
+    window.open(waUrl, "_blank", "noopener,noreferrer");
 
     // Tampilkan modal sukses
     setShowModal(true);
@@ -151,6 +151,7 @@ const Cart = () => {
 
   const handleCloseModal = () => {
     setShowModal(false);
+    setSheetStatus("");
     clearCart();
     setIsOpen(false);
     setCustomerName("");
@@ -325,7 +326,7 @@ const Cart = () => {
         onConfirm={handleConfirmCheckout}
         onClose={() => setShowDisclaimer(false)}
       />
-      <CheckoutModal isOpen={showModal} onClose={handleCloseModal} />
+      <CheckoutModal isOpen={showModal} onClose={handleCloseModal} sheetStatus={sheetStatus} />
     </>
   );
 };

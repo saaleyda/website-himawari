@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import React, { createContext, useContext, useEffect, useState, ReactNode } from "react";
 
 export interface CartItem {
   id: string;
@@ -27,10 +27,31 @@ interface CartContextType {
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
+const CART_STORAGE_KEY = "himawari-cart";
+
+const getStoredItems = (): CartItem[] => {
+  try {
+    const storedItems = window.localStorage.getItem(CART_STORAGE_KEY);
+    if (!storedItems) return [];
+
+    const parsedItems = JSON.parse(storedItems);
+    return Array.isArray(parsedItems) ? parsedItems : [];
+  } catch {
+    return [];
+  }
+};
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
-  const [items, setItems] = useState<CartItem[]>([]);
+  const [items, setItems] = useState<CartItem[]>(getStoredItems);
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      // The cart remains usable when browser storage is unavailable.
+    }
+  }, [items]);
 
   const addItem = (newItem: CartItem) => {
     setItems((prev) => {
@@ -46,9 +67,11 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       );
 
       if (existingIndex >= 0) {
-        const updated = [...prev];
-        updated[existingIndex].quantity += newItem.quantity;
-        return updated;
+        return prev.map((item, index) =>
+          index === existingIndex
+            ? { ...item, quantity: item.quantity + newItem.quantity }
+            : item
+        );
       }
 
       return [...prev, newItem];

@@ -217,11 +217,26 @@ export const translations: Translations = {
   whatsappNumber: { ID: "Nomor WhatsApp", EN: "WhatsApp Number", JP: "WhatsApp番号" },
   address: { ID: "Alamat", EN: "Address", JP: "住所" },
   checkout: { ID: "Checkout", EN: "Checkout", JP: "チェックアウト" },
-  orderSuccess: { ID: "Pesanan Berhasil!", EN: "Order Successful!", JP: "注文完了！" },
+  orderSuccess: { ID: "Lanjutkan Pesanan", EN: "Continue Order", JP: "注文を続ける" },
   orderMessage: {
-    ID: "Terima kasih! Pesananmu sudah dikirim ke Admin lewat WhatsApp. Silakan tunggu konfirmasi selanjutnya.",
-    EN: "Thank you! Your order has been sent to the Admin via WhatsApp. Please wait for further confirmation.",
-    JP: "ありがとうございます！ご注文はWhatsApp経由で管理者に送信されました。今後の確認をお待ちください。"
+    ID: "WhatsApp telah dibuka untuk melanjutkan pesanan ke Admin. Pesanan dianggap hanya terkirim setelah Admin mengonfirmasi.",
+    EN: "WhatsApp has opened to continue your order with the Admin. The order is only submitted after the Admin confirms it.",
+    JP: "管理者への注文を続けるためにWhatsAppが開きました。管理者が確認して初めて注文が確定します。"
+  },
+  sheetStatusSending: {
+    ID: "Google Sheets: permintaan pencatatan pesanan sedang dikirim.",
+    EN: "Google Sheets: the order recording request is being sent.",
+    JP: "Google Sheets：注文記録リクエストを送信中です。",
+  },
+  sheetStatusUnverified: {
+    ID: "Google Sheets: permintaan telah dikirim, tetapi penerimaan server tidak dapat diverifikasi.",
+    EN: "Google Sheets: the request was sent, but server receipt could not be verified.",
+    JP: "Google Sheets：リクエストは送信されましたが、サーバーでの受信は確認できません。",
+  },
+  sheetStatusFailed: {
+    ID: "Google Sheets: gagal menghubungi layanan pencatatan.",
+    EN: "Google Sheets: failed to reach the recording service.",
+    JP: "Google Sheets：記録サービスへの接続に失敗しました。",
   },
   close: { ID: "Tutup", EN: "Close", JP: "閉じる" },
   disclaimer: { ID: "Perhatian", EN: "Disclaimer", JP: "ご注意" },
@@ -242,9 +257,29 @@ interface LanguageContextType {
 }
 
 const LanguageContext = React.createContext<LanguageContextType | undefined>(undefined);
+const LANGUAGE_STORAGE_KEY = "himawari-language";
+
+const getStoredLanguage = (): Language => {
+  try {
+    const storedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    return storedLanguage === "ID" || storedLanguage === "EN" || storedLanguage === "JP"
+      ? storedLanguage
+      : "EN";
+  } catch {
+    return "EN";
+  }
+};
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguage] = useState<Language>("EN");
+  const [language, setLanguage] = useState<Language>(getStoredLanguage);
+
+  React.useEffect(() => {
+    try {
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    } catch {
+      // Language selection remains usable when browser storage is unavailable.
+    }
+  }, [language]);
 
   const t = (key: string): string => {
     if (translations[key]) {

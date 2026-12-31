@@ -6,9 +6,10 @@ import { CheckCircle } from "lucide-react";
 interface CheckoutModalProps {
   isOpen: boolean;
   onClose: () => void;
+  sheetStatus: string;
 }
 
-const CheckoutModal = ({ isOpen, onClose }: CheckoutModalProps) => {
+const CheckoutModal = ({ isOpen, onClose, sheetStatus }: CheckoutModalProps) => {
   const { t } = useLanguage();
   const { clearCart } = useCart();
 
@@ -37,6 +38,9 @@ const CheckoutModal = ({ isOpen, onClose }: CheckoutModalProps) => {
 
         <p className="text-sm md:text-lg font-bold mb-6 md:mb-10 bg-muted p-3 md:p-4 border-3 md:border-4 border-foreground -rotate-1">
           {t("orderMessage")}
+        </p>
+        <p className="mb-6 text-sm font-bold text-muted-foreground">
+          {sheetStatus}
         </p>
 
         <button 
